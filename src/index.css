@@ -1243,3 +1243,106 @@ button {
     grid-template-columns: 1fr;
   }
 }
+/* ========================================
+   FAQ SECTION
+   ======================================== */
+.faq-section {
+  padding: var(--space-24) 0;
+  background: radial-gradient(circle at bottom right, var(--color-primary-glow), transparent 40%);
+}
+
+.faq-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.faq-title {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: var(--space-12);
+  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.faq-item {
+  background: rgba(26, 32, 53, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.faq-item:hover {
+  background: rgba(26, 32, 53, 0.6);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--color-primary-glow);
+}
+
+.faq-item.open {
+  background: rgba(26, 32, 53, 0.8);
+  border-color: var(--color-primary-light);
+  box-shadow: 0 8px 32px var(--color-primary-glow);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.faq-question h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.faq-icon {
+  font-size: var(--text-2xl);
+  color: var(--color-primary-light);
+  transition: transform var(--transition-base);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-slow), margin-top var(--transition-base), opacity var(--transition-base);
+  opacity: 0;
+}
+
+.faq-answer.show {
+  max-height: 500px;
+  margin-top: var(--space-4);
+  opacity: 1;
+}
+
+.faq-answer p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .faq-title {
+    font-size: var(--text-3xl);
+  }
+}
